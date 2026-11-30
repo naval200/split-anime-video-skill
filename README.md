@@ -34,6 +34,10 @@ spends anything.
    locked seam, the guest's side widens while they talk, captions, an "AI animation" tag, an
    optional music bed, 1080x1920.
 
+9. **Polish (optional)**: soft seam instead of the white line, shared colour grade, pop-in captions with
+   a hook and call-to-action pills, short zoom-pops on a few punchlines, and for the guest's fumbles:
+   cut them, or mute her and show a thought bubble over her head with the app's own music underneath.
+
 ## Why it is built this way (things learned the hard way)
 
 <img src="assets/hands_fix.png" width="300" align="right">

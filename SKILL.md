@@ -85,6 +85,20 @@ Preview first: `python scripts/render_split.py plan.json --out preview.mp4 --onl
 `python scripts/render_split.py plan.json --out final.mp4` (40 s batches, joined by re-encoding,
 frame count checked). Look at frames at each join and measure that the mouth moves during speech.
 
+## Step 8b - Polish pass  (free, local; ask before each, it is taste)
+Do it on a 10-15 s preview first, then show frames. Offer, one at a time:
+- **No white line**: `layout.seam_style: "soft"`.
+- **Look**: `polish.grade`, `polish.pop` (outlined pop-in captions), a `style: "hook"` first caption and
+  `style: "cta"` pills for the end cards.
+- **Punch-ins**: `polish.punches`, a short zoom-pop on the presenter's side for 2-3 punchlines only.
+  The presenter stays still otherwise (users disliked constant zoom or shake).
+- **Fumbles**: cut clips where the guest only stumbles; for stretches where she is just playing, set
+  `mute: true` on the clip and put the app's own music underneath (`mute_music`) instead of silence.
+- **Thought bubbles** (`style: "thought"`) on muted stretches, speech bubbles (`"bubble"`) only for lines she
+  really says. These lines are written FOR the guest: keep them true to what she was doing, give each ~4 s,
+  never pack every cut, keep them inside the claim guide, show the user the exact wording, and let the guest
+  approve it before posting.
+
 ## Step 9 - Publish (only with an explicit yes)
 Label it as AI-generated animation (YouTube: "Altered or synthetic content" = Yes). Post only from
 the account the user names, and confirm the account name on screen first. Replacing an old post:
@@ -97,4 +111,6 @@ prefer Private/Archive over Delete, and ask before anything permanent.
 - Verify every generated asset by looking at it; "ok" from an API means nothing.
 - A local ComfyUI / AnimateDiff setup on a 16 GB laptop was too slow and drew the wrong
   character; keyframes + local compositing is cheaper and better.
+- Muting the guest also mutes any app sound in the recording: put music under it, never silence.
+- Bubbles that overlap or last under ~3 s are unreadable: one at a time, ~4 s each.
 - Batch renders must be joined by re-encoding; stream-copy joins dropped frames and drifted lip sync.

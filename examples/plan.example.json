@@ -12,7 +12,8 @@
   "seam_x_guest": 290,
   "guest_crop_y": 60,
   "head_crop_x": 45,
-  "tag": "AI animation"
+  "tag": "AI animation",
+  "seam_style": "soft"
  },
  "poses": {
   "talk": [
@@ -214,5 +215,21 @@
    "gap": 0.8,
    "text": "That is it. Try one yourself, link in the description."
   }
- ]
+ ],
+ "polish": {
+  "grade": true,
+  "pop": true,
+  "punches": [
+   {
+    "segment": 2,
+    "offset": -1.6,
+    "dur": 0.8,
+    "scale": 1.12
+   }
+  ]
+ },
+ "mute_music": {
+  "wav": "voice/app_music.wav",
+  "volume": 0.35
+ }
 }
