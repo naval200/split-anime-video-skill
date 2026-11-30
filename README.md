@@ -37,6 +37,8 @@ spends anything.
 9. **Polish (optional)**: soft seam instead of the white line, shared colour grade, pop-in captions with
    a hook and call-to-action pills, short zoom-pops on a few punchlines, and for the guest's fumbles:
    cut them, or mute her and show a thought bubble over her head with the app's own music underneath.
+   Also: seam cleanup (`seam_check.py`), full-screen moments for either person, and silent insert clips
+   such as a board animation (`board_shrink.py`, `overlay_insert.py`).
 
 ## Why it is built this way (things learned the hard way)
 
@@ -123,6 +125,9 @@ Every script has `--help`. `examples/plan.example.json` shows the full plan form
 | `scripts/plan_timeline.py` | timeline + readable storyboard |
 | `scripts/render_split.py` | batch renderer |
 | `scripts/music_bed.py` | small synthesized music bed |
+| `scripts/seam_check.py` | contact sheet of the strip beside the seam, to spot crossings |
+| `scripts/board_shrink.py` | silent 8x8 -> 4x8 board animation for a full-screen insert |
+| `scripts/overlay_insert.py` | lay an insert clip over a finished render |
 
 ## Responsible use
 

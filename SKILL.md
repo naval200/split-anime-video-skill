@@ -99,6 +99,22 @@ Do it on a 10-15 s preview first, then show frames. Offer, one at a time:
   never pack every cut, keep them inside the claim guide, show the user the exact wording, and let the guest
   approve it before posting.
 
+- **Seam cleanup** (check it, do not assume): one person's hand, fingertips or hair often drift across the
+  seam into the other's half for a few frames (the presenter's gesturing hand over the guest's knee is the
+  classic). Make a preview of the busiest stretch and run
+  `python scripts/seam_check.py --video preview.mp4 --seam <seam_x/source width> --start A --end B --out seam_sheet.png`,
+  then look for stray fingertips or hair on the wrong side. Fixes, in order: move `layout.seam_x` a few pixels
+  towards the person being crossed into (we moved 190 -> 160 of 478, losing only a sliver of the guest's
+  trousers); feather it with `seam_style: "soft"`; if the ANIME side crosses into the real person (hair,
+  glasses, an oversized head), crop it with `head_crop_x` or pick a different pose. Show the user the sheet.
+- **Full-screen moments** for pacing: `guest_full` (edited-timeline seconds; the guest fills the screen, tighter
+  crop via `layout.guest_full_w` / `guest_full_y`, presenter hidden) and `anime_full` (the presenter fills
+  the screen, mouth still animated). Drop head poses where the real body holds a phone or other prop
+  (remove them from `poses.talk`: only the head is generated, the body is real).
+- **Insert clips**: `scripts/board_shrink.py` builds a silent full-screen 8x8 -> 4x8 board animation from a
+  FEN (`--style 3d` uses the app's classic board and pieces); `scripts/overlay_insert.py` lays any such clip
+  over the finished render while keeping the main audio.
+
 ## Step 9 - Publish (only with an explicit yes)
 Label it as AI-generated animation (YouTube: "Altered or synthetic content" = Yes). Post only from
 the account the user names, and confirm the account name on screen first. Replacing an old post:

@@ -22,6 +22,7 @@ plan.json keys (paths are relative to the plan file):
   segments:[{kind:"voice", wav, src, gap} | {kind:"clip", start, end}]
   captions:[{text, dur, at:{out: s} | {src: s} | {end: -s} | {segment: i, offset: s}}]
   full_frames:[[src_start, src_end]]     stretches of a clip shown as the whole real frame
+  guest_full:[[a,b]], anime_full:[[a,b]]   edited-timeline seconds: one person fills the screen (layout.guest_full_w, guest_full_y)
   music:{wav, from_segment, volume, fade_in, fade_out}
 Polish (all optional, all free and local):
   layout.seam_style "soft", layout.feather        no white line: cross-fade + soft shadow
@@ -88,6 +89,9 @@ class Plan:
             i = pu["segment"]; off = pu.get("offset", 0.0)
             t0 = self.starts[i] / self.fps + (off if off >= 0 else self.segs[i]["n"] / self.fps + off)
             self.punches.append((t0, pu.get("dur", 0.7), pu.get("scale", 1.10)))
+        self.guest_full = [tuple(x) for x in p.get("guest_full") or []]   # edited-timeline seconds: the guest fills the screen, no presenter
+        self.anime_full = [tuple(x) for x in p.get("anime_full") or []]   # edited-timeline seconds: the presenter fills the screen
+        self.gf_w = px(lay.get("guest_full_w", 0.62), self.W); self.gf_y = px(lay.get("guest_full_y", 0.10), self.H)
         self.cache = {}
 
     # ---------- timeline + audio ----------
@@ -317,7 +321,16 @@ class Plan:
                 img = self.right_image(t_out, s["kind"], self.mouth[fi])
                 whole = s["kind"] == "clip" and any(x <= t_src <= y for x, y in full)
                 seam = self.seam
-                if not whole:
+                gf = s["kind"] == "clip" and not whole and any(x <= t_out < y for x, y in self.guest_full)
+                af = not whole and any(x <= t_out < y for x, y in self.anime_full)
+                if gf:     # guest full screen: a tighter crop of her side, scaled up
+                    gh = int(self.gf_w * H / W); y0 = min(self.gf_y, H - gh)
+                    fr = np.asarray(Image.fromarray(fr[y0 : y0 + gh, : self.gf_w]).resize((W, H), Image.LANCZOS)).copy()
+                elif af:   # presenter full screen: the right panel scaled to the full width, top-anchored on the head
+                    pw = W - seam; k = W / pw
+                    big = np.asarray(Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize((W, int(H * k)), Image.LANCZOS))
+                    oy = int(H * k * 0.03); fr = big[oy : oy + H].copy()
+                elif not whole:
                     if s["kind"] == "clip" and self.seam_guest:
                         seam = self.seam_guest          # guest speaking: widen the real side, crop the still anime side
                         F = self.feather if self.soft else 0
@@ -333,7 +346,7 @@ class Plan:
                         fr[:, seam:] = np.clip(img, 0, 255).astype(np.uint8)
                 fr = fr.astype(np.float32)
                 for p0, pd, ps in self.punches:
-                    if not whole and p0 <= t_out <= p0 + pd and s["kind"] == "voice":
+                    if not whole and not af and not gf and p0 <= t_out <= p0 + pd and s["kind"] == "voice":
                         e = math.sin(math.pi * (t_out - p0) / pd) ** 0.7          # in and back out
                         sc = 1 + (ps - 1) * e; pw = W - seam
                         panel = Image.fromarray(np.clip(fr[:, seam:], 0, 255).astype(np.uint8))
@@ -367,7 +380,12 @@ class Plan:
                         y = int(H * 0.765); h, w = card.shape[:2]
                         alpha = card[..., 3:4] / 255 * al
                         fr[y : y + h, :w] = fr[y : y + h, :w] * (1 - alpha) + card[..., :3] * alpha
-                if not whole:
+                if af:
+                    th, tw = self.tag.shape[:2]
+                    sub = fr[6 : 6 + th, 6 : 6 + tw]
+                    alpha = self.tag[: sub.shape[0], : sub.shape[1], 3:4] / 255 * 0.9
+                    sub[:] = sub * (1 - alpha) + self.tag[: sub.shape[0], : sub.shape[1], :3] * alpha
+                elif not whole and not gf:
                     th, tw = self.tag.shape[:2]
                     sub = fr[6 : 6 + th, seam + 6 : seam + 6 + tw]
                     alpha = self.tag[: sub.shape[0], : sub.shape[1], 3:4] / 255 * 0.9
