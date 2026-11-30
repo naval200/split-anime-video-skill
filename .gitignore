@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.mp4
+*.wav
+*.m4a
+*.work/
+keys_src/
+heads/
+avatars/
+voice/

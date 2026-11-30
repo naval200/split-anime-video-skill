@@ -1,0 +1,218 @@
+{
+ "source": "clean.mp4",
+ "fps": 30,
+ "keys_src": "keys_src",
+ "heads": "heads",
+ "output": {
+  "width": 1080,
+  "height": 1920
+ },
+ "layout": {
+  "seam_x": 190,
+  "seam_x_guest": 290,
+  "guest_crop_y": 60,
+  "head_crop_x": 45,
+  "tag": "AI animation"
+ },
+ "poses": {
+  "talk": [
+   {
+    "frame": 2,
+    "closed": "C2.png",
+    "open": "C2_open.png"
+   },
+   {
+    "frame": 1,
+    "closed": "C1.png",
+    "open": "C1_open.png"
+   },
+   {
+    "frame": 4,
+    "closed": "C4.png",
+    "open": "C4_open.png"
+   },
+   {
+    "frame": 6,
+    "closed": "C6.png",
+    "open": "C6_open.png"
+   },
+   {
+    "frame": 10,
+    "closed": "C10.png",
+    "open": "C10_open.png"
+   },
+   {
+    "frame": 3,
+    "closed": "C3_closed.png",
+    "open": "C3.png"
+   },
+   {
+    "frame": 5,
+    "closed": "C5_closed.png",
+    "open": "C5.png"
+   },
+   {
+    "frame": 9,
+    "closed": "C9_closed.png",
+    "open": "C9.png"
+   },
+   {
+    "frame": 13,
+    "closed": "C13_closed.png",
+    "open": "C13.png"
+   }
+  ],
+  "calm": [
+   {
+    "frame": 24,
+    "image": "C24.png"
+   },
+   {
+    "frame": 14,
+    "image": "C14.png"
+   },
+   {
+    "frame": 0,
+    "image": "C0.png"
+   }
+  ],
+  "talk_every": 3.5,
+  "calm_every": 25.0
+ },
+ "full_frames": [
+  [
+   105.1,
+   107.9
+  ],
+  [
+   115.0,
+   116.8
+  ],
+  [
+   189.3,
+   193.1
+  ]
+ ],
+ "captions": [
+  {
+   "text": "Halfchess puzzles, from real grandmaster games",
+   "at": {
+    "out": 0.3
+   },
+   "dur": 3.7
+  },
+  {
+   "text": "That's how puzzles are born",
+   "at": {
+    "segment": 3
+   },
+   "dur": 4.5
+  },
+  {
+   "text": "Big board  ->  small board",
+   "at": {
+    "segment": 3,
+    "offset": 5.5
+   },
+   "dur": 5
+  },
+  {
+   "text": "She's played 3 chess games",
+   "at": {
+    "segment": 5,
+    "offset": 0.5
+   },
+   "dur": 5
+  },
+  {
+   "text": "Her first puzzle!",
+   "at": {
+    "src": 187.0
+   },
+   "dur": 4
+  },
+  {
+   "text": "Tap a piece: its moves appear",
+   "at": {
+    "src": 254.0
+   },
+   "dur": 5
+  },
+  {
+   "text": "White mates in 3",
+   "at": {
+    "src": 265.0
+   },
+   "dur": 4
+  },
+  {
+   "text": "New to chess? Start with quick puzzles",
+   "at": {
+    "end": -8.0
+   },
+   "dur": 3.8
+  },
+  {
+   "text": "Free at halfchess.com",
+   "at": {
+    "end": -4.0
+   },
+   "dur": 3.8
+  }
+ ],
+ "music": {
+  "wav": "music.wav",
+  "from_segment": -1,
+  "volume": 0.16
+ },
+ "segments": [
+  {
+   "kind": "voice",
+   "wav": "voice/01.wav",
+   "src": 0.0,
+   "gap": 0.25,
+   "text": "Alright, we are in the park, and I am about to show my friend a chess puzzle."
+  },
+  {
+   "kind": "voice",
+   "wav": "voice/02.wav",
+   "src": 11.0,
+   "gap": 0.25,
+   "text": "Every puzzle comes from a real game, cut down to a smaller board."
+  },
+  {
+   "kind": "voice",
+   "wav": "voice/03.wav",
+   "src": 38.0,
+   "gap": 0.25,
+   "text": "That is how the puzzles are made."
+  },
+  {
+   "kind": "clip",
+   "start": 84.25,
+   "end": 92.5
+  },
+  {
+   "kind": "clip",
+   "start": 93.25,
+   "end": 94.0
+  },
+  {
+   "kind": "clip",
+   "start": 95.0,
+   "end": 95.75
+  },
+  {
+   "kind": "clip",
+   "start": 97.25,
+   "end": 106.5
+  },
+  {
+   "kind": "voice",
+   "wav": "voice/04.wav",
+   "src": 456.0,
+   "gap": 0.8,
+   "text": "That is it. Try one yourself, link in the description."
+  }
+ ]
+}

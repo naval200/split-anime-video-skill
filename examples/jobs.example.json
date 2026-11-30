@@ -1,0 +1,7 @@
+{
+  "0": {"expr": "a calm relaxed smile"},
+  "3": {"expr": "a huge toothy grin"},
+  "5": {"expr": "wide shocked eyes and an open mouth"},
+  "6": {"expr": "a smug smirk", "pose": "head in left side profile, chin slightly up"},
+  "9": {"expr": "a laughing face with one eye closed"}
+}

@@ -1,0 +1,8 @@
+numpy
+pillow
+# speaker labelling (scripts/speakers.py)
+torch
+torchaudio
+speechbrain>=1.0
+# transcripts and voice checks on Apple Silicon; use another Whisper build elsewhere
+mlx-whisper; sys_platform == "darwin" and platform_machine == "arm64"
