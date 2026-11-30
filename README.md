@@ -6,8 +6,8 @@ voice-over.** It is a guided workflow, not a one-click filter: at every step the
 something (a contact sheet, a storyboard, a voice sample, a GIF) and waits for your call before it
 spends anything.
 
-▶️ **Made with it:** [A total beginner tries Halfchess puzzles (3 games of chess, ever)](https://www.youtube.com/shorts/ObQdRJFvH_g)
-(YouTube Short, 2:25, for the chess app [Halfchess](https://www.halfchess.com/halfchess))
+▶️ **Made with it:** [A total beginner tries Halfchess puzzles (3 games of chess, ever)](https://www.youtube.com/shorts/Qcb1xOBL_rY)
+(YouTube Short, 2:11, for the chess app [Halfchess](https://www.halfchess.com/halfchess))
 
 | Real frame vs. final frame | Talking mouth (two sprites, driven by the voice) |
 |---|---|
